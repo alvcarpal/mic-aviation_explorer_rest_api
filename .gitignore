@@ -1,0 +1,116 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Byte-compiled / optimized / DLL files
+*.so
+*.dll
+*.dylib
+
+# Distribution / packaging
+build/
+dist/
+.eggs/
+*.egg-info/
+*.egg
+
+# Virtual environments
+.env/
+.venv/
+venv/
+ENV/
+env/
+
+# Pip / Poetry / pipenv
+pip-log.txt
+pip-delete-this-directory.txt
+poetry.lock
+Pipfile.lock
+
+# Unit test / coverage reports
+.coverage
+.coverage.*
+.cache/
+.pytest_cache/
+htmlcov/
+.tox/
+.nox/
+
+# MyPy / type checking
+.mypy_cache/
+.dmypy.json
+
+# Pyright / Pylance
+pyrightconfig.json
+
+# ---- IDEs & Editors ----
+# JetBrains / PyCharm
+.idea/
+# VS Code
+.vscode/
+
+# ---- OS-specific ----
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ---- Logs & Temp ----
+logs/
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# ---- Environment & Secrets ----
+# Common env files
+*.env
+.env.*
+# Certificates and keys (keep directory, ignore contents)
+certs/*
+!certs/.gitkeep
+
+# ---- Docker ----
+# Ignore local docker artifacts
+**/.docker/
+# Compose override files
+docker-compose.override.yml
+
+# ---- Project-specific ----
+# Local runtime artifacts
+*.db
+*.sqlite
+*.sqlite3
+
+# Cache / generated indexes
+databases/*.db
+
+# Zip archives & large dumps
+*.zip
+*.tar
+*.tar.gz
+
+# ---- FastAPI / Uvicorn ----
+# Uvicorn reload cache
+.reload/
+
+# ---- Coverage & reports ----
+coverage.xml
+
+# ---- Misc ----
+# Ignore local node artifacts if present
+node_modules/
+
+# Keep important project docs
+!README.md
+!Aviation API Demo.pdf
+!Aviation Explorer API.pdf
+!Aviation API.postman_collection.json
+

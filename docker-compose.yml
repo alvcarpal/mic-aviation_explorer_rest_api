@@ -1,0 +1,55 @@
+version: "3.9"
+
+services:
+  mongo:
+    image: mongo:6.0
+    container_name: aviation_explorer_mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: aviation_explorer_db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "localhost:27017/aviation_explorer_db", "--eval", "db.stats().ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aviation_explorer_api
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      MONGODB_URI: mongodb://mongo:27017/aviation_explorer_db
+      JWT_SECRET: aviation_explorer_secret_key_2025
+      JWT_EXPIRES_IN: 15d
+      NODE_ENV: development
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./:/app
+      - certs:/app/certs:ro
+    command: >
+      sh -c "uvicorn main:app
+      --host 0.0.0.0
+      --port 3000
+      --ssl-keyfile /app/certs/key.pem
+      --ssl-certfile /app/certs/cert.pem
+      --proxy-headers"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "https://localhost:3000/health", "--no-check-certificate"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongo_data:
+  certs:

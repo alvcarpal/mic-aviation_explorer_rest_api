@@ -1,0 +1,365 @@
+{
+	"info": {
+		"_postman_id": "46884211-2fa6-481b-a592-e4c6cd226e71",
+		"name": "Aviation API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "11026635"
+	},
+	"item": [
+		{
+			"name": "healthcheck",
+			"item": [
+				{
+					"name": "Health",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/health",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Generated from cURL: curl -k -X GET https://localhost:3000/health"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "aviation",
+			"item": [
+				{
+					"name": "GET Airports Pagination",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTI1ZWVjZDk0YjU2ZTNkY2JiMjExNGEiLCJlbWFpbCI6InVzdWFyaW8uZGVtbzEyM3NzQGFsdmFyby5jb20iLCJuYW1lIjoiYWx2YXJvLnBydWViYSIsImV4cCI6MTc2NTM5OTU0OCwiaWF0IjoxNzY0MTAzNTQ4fQ.xHS5Pcdf5jDFKFH--T5bECyHqVHy3cl3AApoaAWlOEI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/navigation/airports?limit=1",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"navigation",
+								"airports"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET Airport",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTI1ZWVjZDk0YjU2ZTNkY2JiMjExNGEiLCJlbWFpbCI6InVzdWFyaW8uZGVtbzEyM3NzQGFsdmFyby5jb20iLCJuYW1lIjoiYWx2YXJvLnBydWViYSIsImV4cCI6MTc2NTM5OTU0OCwiaWF0IjoxNzY0MTAzNTQ4fQ.xHS5Pcdf5jDFKFH--T5bECyHqVHy3cl3AApoaAWlOEI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/navigation/airports/:airportId",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"navigation",
+								"airports",
+								":airportId"
+							],
+							"variable": [
+								{
+									"key": "airportId",
+									"value": "5627431"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE Airport",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTI1ZWVjZDk0YjU2ZTNkY2JiMjExNGEiLCJlbWFpbCI6InVzdWFyaW8uZGVtbzEyM3NzQGFsdmFyby5jb20iLCJuYW1lIjoiYWx2YXJvLnBydWViYSIsImV4cCI6MTc2NTM5OTU0OCwiaWF0IjoxNzY0MTAzNTQ4fQ.xHS5Pcdf5jDFKFH--T5bECyHqVHy3cl3AApoaAWlOEI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/navigation/airports/:airportId",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"navigation",
+								"airports",
+								":airportId"
+							],
+							"variable": [
+								{
+									"key": "airportId",
+									"value": "5627431"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST Create Airport",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTI1ZWVjZDk0YjU2ZTNkY2JiMjExNGEiLCJlbWFpbCI6InVzdWFyaW8uZGVtbzEyM3NzQGFsdmFyby5jb20iLCJuYW1lIjoiYWx2YXJvLnBydWViYSIsImV4cCI6MTc2NTM5OTU0OCwiaWF0IjoxNzY0MTAzNTQ4fQ.xHS5Pcdf5jDFKFH--T5bECyHqVHy3cl3AApoaAWlOEI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": \"5627431\",\r\n  \"gmt\": \"-10\",\r\n  \"airport_id\": \"1\",\r\n  \"iata_code\": \"AAA\",\r\n  \"city_iata_code\": \"AAA\",\r\n  \"icao_code\": \"NTGA\",\r\n  \"country_iso2\": \"PF\",\r\n  \"geoname_id\": \"6947726\",\r\n  \"latitude\": \"-17.05\",\r\n  \"longitude\": \"-145.41667\",\r\n  \"airport_name\": \"Anaa\",\r\n  \"country_name\": \"French Polynesia\",\r\n  \"phone_number\": null,\r\n  \"timezone\": \"Pacific/Tahiti\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/navigation/airports",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"navigation",
+								"airports"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT Update airport",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTI1ZWVjZDk0YjU2ZTNkY2JiMjExNGEiLCJlbWFpbCI6InVzdWFyaW8uZGVtbzEyM3NzQGFsdmFyby5jb20iLCJuYW1lIjoiYWx2YXJvLnBydWViYSIsImV4cCI6MTc2NTM5OTU0OCwiaWF0IjoxNzY0MTAzNTQ4fQ.xHS5Pcdf5jDFKFH--T5bECyHqVHy3cl3AApoaAWlOEI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": \"5627431\",\r\n  \"gmt\": \"-10\",\r\n  \"airport_id\": \"1\",\r\n  \"iata_code\": \"AAA\",\r\n  \"city_iata_code\": \"AAA\",\r\n  \"icao_code\": \"NTGA\",\r\n  \"country_iso2\": \"PF\",\r\n  \"geoname_id\": \"6947726\",\r\n  \"latitude\": \"-17.05\",\r\n  \"longitude\": \"-145.41667\",\r\n  \"airport_name\": \"Anaa\",\r\n  \"country_name\": \"Spain\",\r\n  \"phone_number\": null,\r\n  \"timezone\": \"Pacific/Tahiti\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://localhost:3000/navigation/airports/:airportId",
+							"protocol": "https",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"navigation",
+								"airports",
+								":airportId"
+							],
+							"variable": [
+								{
+									"key": "airportId",
+									"value": "5627431"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PATCH Parcial update airport",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTI1ZWVjZDk0YjU2ZTNkY2JiMjExNGEiLCJlbWFpbCI6InVzdWFyaW8uZGVtbzEyM3NzQGFsdmFyby5jb20iLCJuYW1lIjoiYWx2YXJvLnBydWViYSIsImV4cCI6MTc2NTM5OTU0OCwiaWF0IjoxNzY0MTAzNTQ4fQ.xHS5Pcdf5jDFKFH--T5bECyHqVHy3cl3AApoaAWlOEI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"id\": \"5627431\",\r\n  \"country_name\": \"Andorra\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://localhost:3000/navigation/airports/:airportId",
+							"protocol": "https",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"navigation",
+								"airports",
+								":airportId"
+							],
+							"variable": [
+								{
+									"key": "airportId",
+									"value": "5627431"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTI1ZWVjZDk0YjU2ZTNkY2JiMjExNGEiLCJlbWFpbCI6InVzdWFyaW8uZGVtbzEyM3NzQGFsdmFyby5jb20iLCJuYW1lIjoiYWx2YXJvLnBydWViYSIsImV4cCI6MTc2NTM5OTU0OCwiaWF0IjoxNzY0MTAzNTQ4fQ.xHS5Pcdf5jDFKFH--T5bECyHqVHy3cl3AApoaAWlOEI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{ \"email\": \"token@alvaro.com\", \"password\": \"12345Aa\", \"name\": \"test\" }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/auth/register",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						},
+						"description": "Generated from cURL: curl -k -X POST https://localhost:3000/auth/register\r\n-H \"Content-Type: application/json\"\r\n-d '{ \"email\": \"usuario.demo@example.com\", \"password\": \"Abc12345\", \"name\": \"demoUser\" }'"
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTI1ZWVjZDk0YjU2ZTNkY2JiMjExNGEiLCJlbWFpbCI6InVzdWFyaW8uZGVtbzEyM3NzQGFsdmFyby5jb20iLCJuYW1lIjoiYWx2YXJvLnBydWViYSIsImV4cCI6MTc2NTM5OTU0OCwiaWF0IjoxNzY0MTAzNTQ4fQ.xHS5Pcdf5jDFKFH--T5bECyHqVHy3cl3AApoaAWlOEI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"name\":\"test\",\"password\":\"12345Aa\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/auth/login",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						},
+						"description": "Generated from cURL: curl -X POST http://localhost:3000/auth/login\r\n-H \"Content-Type: application/json\"\r\n-d '{\"name\":\"demoUser\",\"password\":\"Abc12345\"}'"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
